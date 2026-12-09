@@ -50,7 +50,7 @@ Optional: append `rules/PAPER_ROUTER.md` to your `AGENTS.md` / `CLAUDE.md` for a
 ## Publication Vector Figures (`paper-figure`)
 
 `paper-figure` solves LLM figure clutter and coordinate drift via a **Two-Stage Decoupled Vector Pipeline**:
-1. **Stage 1 (1:1 Reference Replication)**: Reverse-engineer a top-venue reference figure (`ref_probe.py`) $\to$ compile complex LaTeX math to pure vector paths (`tex_math_batch.py`) $\to$ generate 5 decoupled SVG layers (`01_bg`..`05_text_math`) $\to$ pass deterministic L1 geometry linting (`svg_lint.py`, 0 overlaps) $\to$ assemble natively in **Adobe Illustrator** via MCP (`.ai` + `.pdf` + 300 DPI `.png`, 0 missing fonts) $\to$ verify with L2 side-by-side & 50% overlay diff (`visual_diff.py`).
+1. **Stage 1 (1:1 Reference Replication)**: Reverse-engineer a top-venue reference figure (`ref_probe.py`) → compile complex LaTeX math to pure vector paths (`tex_math_batch.py`) → generate 5 decoupled SVG layers (`01_bg`..`05_text_math`) → pass deterministic L1 geometry linting (`svg_lint.py`, 0 overlaps) → assemble natively in **Adobe Illustrator** via MCP (`.ai` + `.pdf` + 300 DPI `.png`, 0 missing fonts) → verify with L2 side-by-side & 50% overlay diff (`visual_diff.py`).
 2. **Stage 2 (Same-Skeleton Refactoring)**: Lock the verified coordinate grid and label budget from Stage 1, substitute your own paper's modules/symbols 1-to-1, re-run L1 + Illustrator export + L2 PDF-page QA.
 
 ### Visual Showcase

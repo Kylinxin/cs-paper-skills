@@ -51,7 +51,7 @@ cd cs-paper-skills
 
 传统让 AI 直接画论文架构图往往出现文字乱码、坐标重叠或过度堆砌。`paper-figure` 采用 **「两阶段解耦 + 6 步矢量工程闭环」**：
 
-1. **阶段一（参考图 1:1 纯矢量复刻）**：逆向网格取样与 HEX 吸色（`ref_probe.py`）$\to$ LaTeX 公式批量转纯路径 SVG（`tex_math_batch.py`）$\to$ Python 生成严格对齐的 **5 层独立 SVG**（`01_bg` 背景、`02_containers` 框体、`03_connectors` 显式多边形箭头、`04_components` 图标子图、`05_text_math` 可编辑活文本）$\to$ L1 确定性碰撞/字体硬检（`svg_lint.py`，`0 error` 放行）$\to$ **Adobe Illustrator MCP** 串行分层装入、字体预检并导出 `.ai` + `.pdf` + 300 DPI `.png` $\to$ L2 并排与 50% 叠影差分精修（`visual_diff.py` + 多模态目视验收）。
+1. **阶段一（参考图 1:1 纯矢量复刻）**：逆向网格取样与 HEX 吸色（`ref_probe.py`）→ LaTeX 公式批量转纯路径 SVG（`tex_math_batch.py`）→ Python 生成严格对齐的 **5 层独立 SVG**（`01_bg` 背景、`02_containers` 框体、`03_connectors` 显式多边形箭头、`04_components` 图标子图、`05_text_math` 可编辑活文本）→ L1 确定性碰撞/字体硬检（`svg_lint.py`，`0 error` 放行）→ **Adobe Illustrator MCP** 串行分层装入、字体预检并导出 `.ai` + `.pdf` + 300 DPI `.png` → L2 并排与 50% 叠影差分精修（`visual_diff.py` + 多模态目视验收）。
 2. **阶段二（同骨架 1:1 内容重构）**：直接复用阶段一验收通过的 Python 生成器骨架，锁定留白与文本密度预算，将模块、公式、拓扑 1:1 替换成自己论文的内容，再走 L1 门禁 + Illustrator 导出 + LaTeX 编译后实拍页面验收。
 
 ### 效果展示

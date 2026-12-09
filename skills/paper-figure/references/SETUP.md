@@ -72,7 +72,7 @@ args = ["-y", "illustrator-mcp-server"]
 ```
 
 ### First-Run Permission Check (macOS)
-On macOS, the first time `illustrator-mcp-server` drives Adobe Illustrator via AppleScript/ExtendScript, macOS will prompt for **Automation permission** (Terminal / IDE $\to$ Adobe Illustrator). Click **Allow**, ensure Adobe Illustrator is launched, and verify with a quick `get_document_info` call.
+On macOS, the first time `illustrator-mcp-server` drives Adobe Illustrator via AppleScript/ExtendScript, macOS will prompt for **Automation permission** (Terminal / IDE → Adobe Illustrator). Click **Allow**, ensure Adobe Illustrator is launched, and verify with a quick `get_document_info` call.
 
 ---
 

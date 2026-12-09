@@ -13,9 +13,9 @@ Produce publication-ready, fully editable vector figures (`.ai` + `.pdf` + 300 D
 
 ## Prerequisites at a Glance
 
-> **Important:** Route A (architecture & conceptual vector figures) **requires Adobe Illustrator desktop** connected via [`illustrator-mcp-server`](https://github.com/ie3jp/illustrator-mcp-server). Run the environment doctor first:
+> **Important:** Route A (architecture & conceptual vector figures) **requires Adobe Illustrator desktop** connected via [`illustrator-mcp-server`](https://github.com/ie3jp/illustrator-mcp-server). Run the environment doctor first (replace `<SKILL_DIR>` with this `paper-figure` directory):
 > ```bash
-> python3 scripts/doctor_figure_env.py
+> python3 <SKILL_DIR>/scripts/doctor_figure_env.py
 > ```
 
 | Tool | Route A (Vector / Clone) | Route B (Data Plots) | Notes |
@@ -50,13 +50,13 @@ Read [references/PLAYBOOK.md](./references/PLAYBOOK.md) for the exact 5-layer SV
 
 1. **Reverse-Engineer Reference (`scripts/ref_probe.py`)**
    ```bash
-   python3 scripts/ref_probe.py --input ref.png --out-dir ./work/probe \
+   python3 <SKILL_DIR>/scripts/ref_probe.py --input ref.png --out-dir ./work/probe \
      --sample "zone1:0.20,0.35" "accent:0.50,0.50"
    ```
    Inspect `probe/ref_grid.png` with your multimodal file reader to read exact `[x%, y%, w%, h%]` coordinates and median HEX fills rather than guessing.
 2. **Compile Complex Math to Pure Vector Paths (`scripts/tex_math_batch.py`)** *(optional when figure contains multi-term LaTeX notation)*
    ```bash
-   python3 scripts/tex_math_batch.py --spec ./work/formulas.json --out ./work/math_cache.json --engine auto
+   python3 <SKILL_DIR>/scripts/tex_math_batch.py --spec ./work/formulas.json --out ./work/math_cache.json --engine auto
    ```
    Uses local `latex + dvisvgm` if installed, or automatically falls back to Docker `texlive/texlive:latest` (`dvisvgm --no-fonts --exact-bbox`).
 3. **Generate 5 Decoupled SVG Layers (`build_<fig>.py`)**
@@ -66,7 +66,7 @@ Read [references/PLAYBOOK.md](./references/PLAYBOOK.md) for the exact 5-layer SV
    - Never use `dominant-baseline="central"` (compute `y = yc + 0.34 * font_size`) or SVG `<marker>` arrows (draw explicit `<polygon>` arrowheads).
 4. **L1 Deterministic Geometry Gate (`scripts/svg_lint.py`)**
    ```bash
-   python3 scripts/svg_lint.py --svg ./work/fig_combined.svg --min-font-pt 5.5
+   python3 <SKILL_DIR>/scripts/svg_lint.py --svg ./work/fig_combined.svg --min-font-pt 5.5
    ```
    Fix every reported overlap, container overflow, canvas clip, or font error until `"passed": true` (`error_count == 0`).
 5. **Serial Adobe Illustrator Assembly & Preflight (Illustrator MCP)**
@@ -78,7 +78,7 @@ Read [references/PLAYBOOK.md](./references/PLAYBOOK.md) for the exact 5-layer SV
    - `close_document(save=false)` immediately after export to prevent cross-tab export collisions
 6. **L2 Visual Diff & Paper-Page QA (`scripts/visual_diff.py` + `pdftoppm`)**
    ```bash
-   python3 scripts/visual_diff.py --ref ref.png --rendered ./work/fig.png --out-dir ./work/diff
+   python3 <SKILL_DIR>/scripts/visual_diff.py --ref ref.png --rendered ./work/fig.png --out-dir ./work/diff
    ```
    Inspect the 300 DPI PNG and `compare_side_by_side.png` / `compare_overlay_50.png` directly with your image reader to catch hairline line-crossings or alignment shifts (1–2 polish passes). After compiling into LaTeX, render the actual paper page with `pdftoppm -png -r 180` and verify single-column/double-column legibility and exact notation consistency against your `.tex` equations and source code.
 
