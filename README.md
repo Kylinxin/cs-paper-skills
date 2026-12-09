@@ -2,24 +2,34 @@
 
 [English](README.md) | [简体中文](README_zh.md)
 
-Clean, standalone **Agent Skills**, deterministic Python checks, and adversarial reviewer specs for computer science papers: survey, drafting, LaTeX gating, figures, simulated peer review, and rebuttal.
+Five clean, easy-to-remember **Agent Skills** for the computer science paper lifecycle—survey, writing, deterministic self-checking, adversarial peer review, and rebuttal.
 
-Follows the standard `skills/<name>/SKILL.md` layout—works directly with Antigravity, Claude Code, Codex CLI, Cursor, and any `SKILL.md`-compatible harness.
+Follows the standard `skills/<name>/SKILL.md` layout and drops directly into Antigravity, Claude Code, Codex CLI, Cursor, or any `SKILL.md`-compatible harness.
+
+## The 5 Skills
+
+| Stage | Skill | What It Does | Example Prompt |
+| :--- | :--- | :--- | :--- |
+| **1. Survey** | `paper-survey` | Related Work dimension matrices & fair baseline positioning | *"Use `paper-survey` to build a comparison matrix for these papers."* |
+| **2. Write** | `paper-write` | Evidence-Locked drafting, IEEE/ACM/ML checklists, figures & stats | *"Use `paper-write` to outline and draft Section III."* |
+| **3. Self-Check** | `paper-check` | One-command `check_all.py`: de-AI, numbers, bib & figure previews | *"Run `paper-check` on `main.tex` and `references.bib`."* |
+| **4. Review** | `paper-review` | Isolated multi-seat peer review (`redteam-critic` + `formal-scholastic`) & Round-2 re-review | *"Use `paper-review` to review `main.tex` strictly."* |
+| **5. Rebuttal** | `paper-rebuttal` | 4-step point-by-point replies & difficult-comment playbook | *"Use `paper-rebuttal` to draft replies to Reviewers 1–3."* |
 
 ## Install
 
 ### Option 1: Universal Skills CLI (Recommended)
 
 ```bash
-# Install all 6 skills globally
+# Install all 5 skills globally
 npx skills add Kylinxin/cs-paper-skills -g
 
-# Inspect available skills or install a single skill
+# List available skills or install one
 npx skills add Kylinxin/cs-paper-skills --list
-npx skills add Kylinxin/cs-paper-skills --skill cs-latex-gate -g
+npx skills add Kylinxin/cs-paper-skills --skill paper-check -g
 ```
 
-### Option 2: Direct Script / Manual Copy (No Node.js Required)
+### Option 2: Direct Script (No Node.js Required)
 
 ```bash
 git clone https://github.com/Kylinxin/cs-paper-skills.git
@@ -32,29 +42,16 @@ cd cs-paper-skills
 ./install.sh --target agents                 # Shared ~/.agents/skills
 ```
 
-Optional: append `rules/PAPER_ROUTER.md` into your harness `AGENTS.md` / `CLAUDE.md` for automatic stage routing.
+Optional: append `rules/PAPER_ROUTER.md` to your `AGENTS.md` / `CLAUDE.md` for automatic routing.
 
-## Skills Included
+## One-Command Self-Check (`paper-check`)
 
-| Stage | Skill | What It Does |
-| :--- | :--- | :--- |
-| **1. Survey** | `cs-research-survey` | Related Work dimension matrices and fair anti-strawman baseline positioning. |
-| **2. Drafting** | `cs-paper-architect` | Evidence-Locked Drafting (4-tuple paragraph plans) and IEEE/ACM/Security/ML checklists. |
-| **3. Figures** | `cs-figure-viz` | Column-width vector PDF guidelines + 3-step VLM visual QA and statistical reporting. |
-| **4. Hard Gate** | `cs-latex-gate` | Deterministic Python checks (`deai_check.py`, `check_numbers.py`, `bib_verify.py`, `check_figures_vlm.py`). |
-| **5. Review** | `cs-adversarial-review` | Isolated multi-seat peer review (`agents/redteam-critic.md`, `agents/formal-scholastic.md`) and Round-2 re-review. |
-| **6. Rebuttal** | `cs-rebuttal-craft` | 4-step point-by-point responses (Affirm -> Mechanism -> Evidence -> Anchors) and difficult-comment handling. |
-
-## Deterministic Gate Scripts
-
-Pure Python 3 standard library (`check_figures_vlm.py` optionally uses `PyMuPDF` or `pdftoppm` for PNG previews):
+All scripts under `skills/paper-check/scripts/` use the Python 3 standard library (`check_figures_vlm.py` optionally uses `PyMuPDF` or `pdftoppm` for PNG previews):
 
 ```bash
-S=skills/cs-latex-gate/scripts
-python3 -B $S/deai_check.py main.tex --strict                           # D1-D6 de-AI & Unicode dash lint
-python3 -B $S/check_numbers.py main.tex --results-dir ./results         # Prose <-> table <-> log consistency & bold-best
-python3 -B $S/bib_verify.py references.bib --tex main.tex --online      # Local + DBLP / OpenAlex / CrossRef audit
-python3 -B $S/check_figures_vlm.py main.tex --venue ieee --render-preview /tmp/fig_preview
+# Run all 4 checks together (de-AI, prose-table numbers, online bib, figure previews)
+python3 -B skills/paper-check/scripts/check_all.py main.tex \
+  --bib references.bib --results-dir ./results --strict --online --render-preview /tmp/figs
 ```
 
 ## Verify
@@ -65,4 +62,4 @@ python3 -m unittest discover -s tests -v
 
 ## License
 
-[MIT](LICENSE) — see [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) for inspirations.
+[MIT](LICENSE) — see [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md).

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -11,8 +12,9 @@ import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SCRIPTS = REPO / "skills" / "cs-latex-gate" / "scripts"
+SCRIPTS = REPO / "skills" / "paper-check" / "scripts"
 FIXTURES = REPO / "tests" / "fixtures"
+SKILLS = ("paper-survey", "paper-write", "paper-check", "paper-review", "paper-rebuttal")
 
 
 class TestCSPaperSkills(unittest.TestCase):
@@ -81,13 +83,23 @@ class TestCSPaperSkills(unittest.TestCase):
         self.assertIn("Unused in .tex", issues)
         self.assertIn("unprotected uppercase", issues)
 
-    def test_check_figures_vlm_no_figures_clean(self):
+    def test_check_all_unified_runner(self):
         r = subprocess.run(
-            [sys.executable, "-B", str(SCRIPTS / "check_figures_vlm.py"), str(FIXTURES / "sample_paper.tex")],
+            [
+                sys.executable, "-B", str(SCRIPTS / "check_all.py"),
+                str(FIXTURES / "sample_paper.tex"),
+                "--bib", str(FIXTURES / "sample_refs.bib"),
+                "--strict",
+            ],
             capture_output=True,
             text=True,
         )
-        self.assertEqual(r.returncode, 0)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("SUMMARY", r.stdout)
+        self.assertIn("deai_check.py", r.stdout)
+        self.assertIn("check_numbers.py", r.stdout)
+        self.assertIn("bib_verify.py", r.stdout)
+        self.assertIn("check_figures_vlm.py", r.stdout)
 
     def test_install_and_uninstall_custom_dir(self):
         with tempfile.TemporaryDirectory() as td:
@@ -98,7 +110,7 @@ class TestCSPaperSkills(unittest.TestCase):
                 text=True,
             )
             self.assertEqual(r1.returncode, 0, r1.stderr)
-            for s in ("cs-research-survey", "cs-paper-architect", "cs-latex-gate", "cs-figure-viz", "cs-adversarial-review", "cs-rebuttal-craft"):
+            for s in SKILLS:
                 self.assertTrue((dest / s / "SKILL.md").is_file(), f"Missing installed skill {s}")
 
             r2 = subprocess.run(
@@ -110,7 +122,6 @@ class TestCSPaperSkills(unittest.TestCase):
             self.assertEqual(list(dest.iterdir()), [])
 
     def test_no_personal_or_private_leaks(self):
-        import re
         patterns = [
             re.compile(r"/Users/|/home/|/Volumes/"),
             re.compile(r"\b(?:10|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.\d{1,3}\.\d{1,3}\b"),

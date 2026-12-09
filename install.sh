@@ -9,12 +9,11 @@ UNINSTALL=false
 DRY_RUN=false
 
 SKILLS=(
-  "cs-research-survey"
-  "cs-paper-architect"
-  "cs-latex-gate"
-  "cs-figure-viz"
-  "cs-adversarial-review"
-  "cs-rebuttal-craft"
+  "paper-survey"
+  "paper-write"
+  "paper-check"
+  "paper-review"
+  "paper-rebuttal"
 )
 
 AGENTS=(
