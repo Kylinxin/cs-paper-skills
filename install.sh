@@ -11,6 +11,7 @@ DRY_RUN=false
 SKILLS=(
   "paper-survey"
   "paper-write"
+  "paper-figure"
   "paper-check"
   "paper-review"
   "paper-rebuttal"

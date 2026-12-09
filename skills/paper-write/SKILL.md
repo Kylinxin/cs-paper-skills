@@ -27,6 +27,7 @@ Load `references/venue_checklists.md` (IEEE Transactions, S&P/CCS/USENIX, NeurIP
 - **Experiments**: State anti-leakage splits explicitly; report `mean ± std` across seeds and paired significance tests when margins are close; separate fixed defaults from sensitivity optima.
 
 ### 3. Publication Figures & Visual QA
+- For complex architecture diagrams, 1:1 reference-figure replication, and same-skeleton content refactoring via Adobe Illustrator MCP (`.ai` + `.pdf`), switch to **`paper-figure`**.
 - Export cropped vector PDFs (`pdf.fonttype = 42`) at exact column width (IEEE: `3.5 / 7.16 in`; ACM: `3.33 / 7.0 in`; NeurIPS: `5.5 in`) with colorblind-safe palettes plus distinct markers/linestyles.
 - Render 200 DPI PNG previews via `paper-check` and inspect every image against `references/vlm_visual_qa_checklist.md`.
 
